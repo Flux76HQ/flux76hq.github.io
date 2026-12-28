@@ -60,7 +60,7 @@ class Page:
     updated: str = ""  # legal document: date it last changed, YYYY-MM-DD
 
 
-PRIVACY = dict(template="legal", doc="privacy", updated="2026-11-15", en_path="/privacy/", nl_path="/nl/privacy/")
+PRIVACY = dict(template="legal", doc="privacy", updated="2026-12-28", en_path="/privacy/", nl_path="/nl/privacy/")
 TERMS = dict(template="legal", doc="terms", updated="2026-11-15", en_path="/terms/", nl_path="/nl/voorwaarden/")
 PAGES = [
     Page("en", "index", "index.html", "/", "/", "/nl/"),

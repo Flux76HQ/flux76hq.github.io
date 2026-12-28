@@ -68,7 +68,8 @@ faalt als:
 - een pagina niet in `sitemap.xml` staat, of andersom;
 - een link naar een anker of lokaal bestand nergens uitkomt;
 - een pagina iets laadt van een andere host. Lettertypen, beelden, scripts en stijlen staan
-  allemaal in deze repo, zodat een bezoek geen derde partij raakt.
+  allemaal in deze repo. De enige uitzondering is Runlight, onze eigen bezoekersteller op
+  `stats.flux76.com` (in `src/partials/head.html`; besluit: App-Guidance ADR-0026).
 
 ## Publiceren
 
