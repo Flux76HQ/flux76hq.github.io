@@ -7,7 +7,8 @@
    in SAME_IN_BOTH (a completeness check alone misses untranslated text).
 3. Every page is in sitemap.xml and every sitemap entry is a page.
 4. In each page: in-page anchors point at an existing id, local files exist,
-   and nothing is loaded from another host (fonts, images, scripts, styles).
+   and nothing is loaded from another host (fonts, images, scripts, styles),
+   except our own visitor counter in ALLOWED_EXTERNAL.
 5. Each page declares en, nl and x-default alternates that point at pages,
    name the page itself for its own language, and match its other-language
    version. Both languages have the same legal documents.
@@ -24,6 +25,8 @@ ROOT = build.ROOT
 SITE = "https://flux76.com"
 # Values that are legitimately identical in English and Dutch.
 SAME_IN_BOTH = {"foot_contact"}
+# Runlight on our own server; the privacy statement describes it.
+ALLOWED_EXTERNAL = {"https://stats.flux76.com/s.js"}
 errors = []
 
 
@@ -94,7 +97,8 @@ def check_pages(pages):
             if anchor not in p.ids:
                 fail(f"{rel}: link to #{anchor} but no element has that id")
         for url in p.external:
-            fail(f"{rel}: loads {url} from another host")
+            if url not in ALLOWED_EXTERNAL:
+                fail(f"{rel}: loads {url} from another host")
         for url in p.local:
             path = url.split("#")[0].split("?")[0]
             target = ROOT / path.lstrip("/")
